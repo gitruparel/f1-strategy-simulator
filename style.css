@@ -1,0 +1,366 @@
+/* --- Variables & Core Setup --- */
+:root {
+    --bg-color: #0b0f1a;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --f1-red: #e10600;
+    --f1-red-hover: #ff1a1a;
+    --text-main: #ffffff;
+    --text-muted: #888888;
+    
+    --t-soft: #ff3333;
+    --t-med: #fada5e;
+    --t-hard: #ffffff;
+    --t-wet: #3388ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Titillium Web', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.f1-red { color: var(--f1-red); }
+
+/* --- Layout --- */
+.navbar {
+    background: #000;
+    padding: 1rem 2rem;
+    border-bottom: 3px solid var(--f1-red);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 850px) {
+    .container { grid-template-columns: 1fr; }
+}
+
+/* --- Glassmorphism Cards --- */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Form Configurations --- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+input[type="text"], select {
+    width: 100%;
+    padding: 0.8rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+select option {
+    background-color: #1a1a24;
+    color: #fff;
+}
+
+input[type="text"]:focus, select:focus {
+    outline: 0;
+    border-color: var(--f1-red);
+}
+
+.error-msg {
+    color: var(--f1-red);
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 0.3rem;
+}
+
+/* --- Tire Options & Styling --- */
+.tire-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.tire-card {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tire-card:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.tire-card input {
+    display: none;
+}
+
+.tire-card.selected {
+    border-color: currentColor;
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 15px currentColor inset;
+}
+
+/* Tire Compound Colors */
+.tire-card.soft { color: var(--t-soft); }
+.tire-card.medium { color: var(--t-med); }
+.tire-card.hard { color: var(--t-hard); }
+.tire-card.wet { color: var(--t-wet); }
+
+.tire-ring {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 4px solid;
+    display: block;
+}
+
+.tire-ring.red { border-color: var(--t-soft); }
+.tire-ring.yellow { border-color: var(--t-med); }
+.tire-ring.white { border-color: var(--t-hard); }
+.tire-ring.blue { border-color: var(--t-wet); }
+
+/* --- Range Sliders --- */
+.multi-slider-wrapper {
+    margin-bottom: 1.2rem;
+}
+
+.multi-slider-wrapper label {
+    margin-bottom: 0.3rem;
+}
+
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border-color);
+    outline: 0;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--f1-red);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* --- Buttons --- */
+button {
+    font-family: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 4px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 1rem;
+    background: var(--f1-red);
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.btn-primary:hover {
+    background: var(--f1-red-hover);
+    box-shadow: 0 0 15px rgba(225,6,0,0.5);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    margin-top: 1.5rem;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.btn-icon {
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    float: right;
+}
+
+.btn-icon:hover { color: #fff; }
+
+/* --- Loader Spinner --- */
+.loader-container {
+    text-align: center;
+    padding: 3rem;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255,255,255,0.1);
+    border-top-color: var(--f1-red);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Simulation Results --- */
+.result-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    flex: 1;
+    background: rgba(0,0,0,0.5);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+    border-left: 3px solid var(--f1-red);
+}
+
+.stat-box .label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.stat-box .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+/* Wear Bar Degradation Visualizer */
+.wear-container {
+    margin-top: 1.5rem;
+}
+
+.wear-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.wear-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #33cc33, #fada5e, #ff3333);
+    transition: width 1s ease-in-out;
+}
+
+#wearStatus {
+    display: block;
+    text-align: right;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+}
+
+/* --- Sidebars & Lists --- */
+.scrollable-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Custom Scrollbar for sidebars */
+.scrollable-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+.driver-item, .lb-item {
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.driver-item:last-child, .lb-item:last-child {
+    border-bottom: none;
+}
+
+/* Typography for Lists */
+.driver-name, .lb-user { font-weight: 600; }
+.driver-nat, .lb-details { color: var(--text-muted); font-size: 0.85rem; }
+.lb-time { color: var(--f1-red); font-weight: 700; font-family: monospace; font-size: 1.1rem; }

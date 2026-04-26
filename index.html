@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Race Strategy Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar"><div class="logo"><span class="f1-red">F1</span> STRATEGY SIMULATOR</div></header>
+    <div class="container">
+        <main class="main-content">
+            <section class="card config-section" id="configSection">
+                <h2>RACE STRATEGY SETUP</h2>
+                <form id="strategyForm">
+                    <div class="form-group">
+                        <label>Engineer Name</label>
+                        <input type="text" id="username" placeholder="Enter your name" required>
+                        <small class="error-msg" id="usernameError"></small>
+                    </div>
+                    <div class="form-group">
+                        <label>Weather Conditions</label>
+                        <select id="weather" required><option value="dry">Dry</option><option value="rain">Rain</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Starting Tire Compound</label>
+                        <div class="tire-options" id="starting_tire_options">
+                            <label class="tire-card soft" data-tire="soft"><input type="radio" name="starting_tire" value="soft" required><span class="tire-ring red"></span>Soft</label>
+                            <label class="tire-card medium" data-tire="medium"><input type="radio" name="starting_tire" value="medium"><span class="tire-ring yellow"></span>Medium</label>
+                            <label class="tire-card hard" data-tire="hard"><input type="radio" name="starting_tire" value="hard"><span class="tire-ring white"></span>Hard</label>
+                            <label class="tire-card wet" data-tire="wet" style="display:none;"><input type="radio" name="starting_tire" value="wet"><span class="tire-ring blue"></span>Wet</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Pit Stops</label>
+                        <select id="num_stops"><option value="1">1 Stop Strategy</option><option value="2">2 Stop Strategy</option><option value="3">3 Stop Strategy</option></select>
+                    </div>
+                    <div class="form-group" id="slidersContainer"></div>
+                    <small class="error-msg" id="pitLapError" style="margin-bottom:1rem; margin-top:-1rem;"></small>
+                    <button type="submit" class="btn-primary" id="simulateBtn">SIMULATE RACE</button>
+                </form>
+            </section>
+
+            <div id="loader" class="loader-container" style="display:none;">
+                <div class="spinner"></div><h3>SIMULATING PIT STOP...</h3>
+            </div>
+
+            <section class="card result-section" id="resultSection" style="display:none;">
+                <h2>SIMULATION RESULTS</h2>
+                <div class="result-stats">
+                    <div class="stat-box"><span class="label">Total Race Time</span><div class="value f1-red" id="totalTimeDisplay">--:--:--</div></div>
+                    <div class="stat-box"><span class="label">Strategy Rating</span><div class="value" id="ratingDisplay">--</div></div>
+                </div>
+                <div class="wear-container">
+                    <label>Estimated Tire Wear</label>
+                    <div class="wear-bar-bg"><div class="wear-bar-fill" id="wearBar"></div></div>
+                    <span id="wearStatus">0%</span>
+                </div>
+                <button class="btn-secondary" id="resetBtn">RESET STRATEGY</button>
+            </section>
+        </main>
+        <aside class="sidebar">
+            <section class="card leaderboard-section">
+                <h2>LEADERBOARD <button id="refreshLeaderboard" class="btn-icon">↻</button></h2>
+                <div id="leaderboardList" class="compact-list"><p class="loading-text">Loading times...</p></div>
+            </section>
+            <section class="card drivers-section">
+                <h2>CURRENT F1 DRIVERS</h2>
+                <div id="driversList" class="scrollable-list"><p class="loading-text">Fetching live grid...</p></div>
+            </section>
+        </aside>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
