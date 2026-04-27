@@ -28,11 +28,13 @@ body {
     overflow-x: hidden;
 }
 
-.f1-red { color: var(--f1-red); }
+.f1-red {
+    color: var(--f1-red);
+}
 
 /* --- Layout --- */
 .navbar {
-    background: #000;
+    background: #000000;
     padding: 1rem 2rem;
     border-bottom: 3px solid var(--f1-red);
 }
@@ -53,7 +55,9 @@ body {
 }
 
 @media (max-width: 850px) {
-    .container { grid-template-columns: 1fr; }
+    .container {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* --- Glassmorphism Cards --- */
@@ -64,7 +68,7 @@ body {
     border-radius: 8px;
     padding: 2rem;
     margin-bottom: 2rem;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .card h2 {
@@ -90,25 +94,27 @@ label {
     font-size: 0.85rem;
 }
 
-input[type="text"], select {
+input[type="text"],
+select {
     width: 100%;
     padding: 0.8rem;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     color: var(--text-main);
     border-radius: 4px;
     font-family: inherit;
     font-size: 1rem;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s ease;
 }
 
 select option {
     background-color: #1a1a24;
-    color: #fff;
+    color: #ffffff;
 }
 
-input[type="text"]:focus, select:focus {
-    outline: 0;
+input[type="text"]:focus,
+select:focus {
+    outline: none;
     border-color: var(--f1-red);
 }
 
@@ -127,7 +133,7 @@ input[type="text"]:focus, select:focus {
 
 .tire-card {
     flex: 1;
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 1rem;
@@ -141,7 +147,7 @@ input[type="text"]:focus, select:focus {
 }
 
 .tire-card:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .tire-card input {
@@ -150,15 +156,26 @@ input[type="text"]:focus, select:focus {
 
 .tire-card.selected {
     border-color: currentColor;
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
     box-shadow: 0 0 15px currentColor inset;
 }
 
 /* Tire Compound Colors */
-.tire-card.soft { color: var(--t-soft); }
-.tire-card.medium { color: var(--t-med); }
-.tire-card.hard { color: var(--t-hard); }
-.tire-card.wet { color: var(--t-wet); }
+.tire-card.soft {
+    color: var(--t-soft);
+}
+
+.tire-card.medium {
+    color: var(--t-med);
+}
+
+.tire-card.hard {
+    color: var(--t-hard);
+}
+
+.tire-card.wet {
+    color: var(--t-wet);
+}
 
 .tire-ring {
     width: 24px;
@@ -168,10 +185,21 @@ input[type="text"]:focus, select:focus {
     display: block;
 }
 
-.tire-ring.red { border-color: var(--t-soft); }
-.tire-ring.yellow { border-color: var(--t-med); }
-.tire-ring.white { border-color: var(--t-hard); }
-.tire-ring.blue { border-color: var(--t-wet); }
+.tire-ring.red {
+    border-color: var(--t-soft);
+}
+
+.tire-ring.yellow {
+    border-color: var(--t-med);
+}
+
+.tire-ring.white {
+    border-color: var(--t-hard);
+}
+
+.tire-ring.blue {
+    border-color: var(--t-wet);
+}
 
 /* --- Range Sliders --- */
 .multi-slider-wrapper {
@@ -189,7 +217,7 @@ input[type="text"]:focus, select:focus {
     height: 6px;
     border-radius: 3px;
     background: var(--border-color);
-    outline: 0;
+    outline: none;
 }
 
 .slider::-webkit-slider-thumb {
@@ -200,7 +228,7 @@ input[type="text"]:focus, select:focus {
     border-radius: 50%;
     background: var(--f1-red);
     cursor: pointer;
-    transition: transform 0.2s;
+    transition: transform 0.2s ease;
 }
 
 .slider::-webkit-slider-thumb:hover {
@@ -222,13 +250,13 @@ button {
     width: 100%;
     padding: 1rem;
     background: var(--f1-red);
-    color: #fff;
+    color: #ffffff;
     font-size: 1.1rem;
 }
 
 .btn-primary:hover {
     background: var(--f1-red-hover);
-    box-shadow: 0 0 15px rgba(225,6,0,0.5);
+    box-shadow: 0 0 15px rgba(225, 6, 0, 0.5);
 }
 
 .btn-secondary {
@@ -241,7 +269,7 @@ button {
 }
 
 .btn-secondary:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 .btn-icon {
@@ -251,7 +279,9 @@ button {
     float: right;
 }
 
-.btn-icon:hover { color: #fff; }
+.btn-icon:hover {
+    color: #ffffff;
+}
 
 /* --- Loader Spinner --- */
 .loader-container {
@@ -262,7 +292,7 @@ button {
 .spinner {
     width: 50px;
     height: 50px;
-    border: 5px solid rgba(255,255,255,0.1);
+    border: 5px solid rgba(255, 255, 255, 0.1);
     border-top-color: var(--f1-red);
     border-radius: 50%;
     margin: 0 auto 1rem;
@@ -270,7 +300,9 @@ button {
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* --- Simulation Results --- */
@@ -282,7 +314,7 @@ button {
 
 .stat-box {
     flex: 1;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     padding: 1.5rem;
     border-radius: 4px;
     text-align: center;
@@ -309,7 +341,7 @@ button {
 .wear-bar-bg {
     width: 100%;
     height: 12px;
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.1);
     border-radius: 6px;
     margin-top: 0.5rem;
     overflow: hidden;
@@ -348,7 +380,8 @@ button {
     border-radius: 3px;
 }
 
-.driver-item, .lb-item {
+.driver-item,
+.lb-item {
     padding: 0.8rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
@@ -356,11 +389,26 @@ button {
     align-items: center;
 }
 
-.driver-item:last-child, .lb-item:last-child {
+.driver-item:last-child,
+.lb-item:last-child {
     border-bottom: none;
 }
 
 /* Typography for Lists */
-.driver-name, .lb-user { font-weight: 600; }
-.driver-nat, .lb-details { color: var(--text-muted); font-size: 0.85rem; }
-.lb-time { color: var(--f1-red); font-weight: 700; font-family: monospace; font-size: 1.1rem; }
+.driver-name,
+.lb-user {
+    font-weight: 600;
+}
+
+.driver-nat,
+.lb-details {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.lb-time {
+    color: var(--f1-red);
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 1.1rem;
+}
